@@ -2,7 +2,7 @@ import { NostrFetcher } from "nostr-fetch";
 import { nip19 } from "nostr-tools";
 import { Eta } from "eta";
 import { parseArgs } from "@std/cli/parse-args";
-import { ensureDir, groupByDay, toTemplateEvent, getDateParts, expandPathTemplate } from "./utils.ts";
+import { ensureDir, fileExists, groupByDay, toTemplateEvent, getDateParts, expandPathTemplate } from "./utils.ts";
 
 interface Config {
   relays: string[];
@@ -130,10 +130,23 @@ async function main() {
       const outputDir = expandPathTemplate(config.outputDir, dateParts);
       await ensureDir(outputDir);
 
-      const filename = `${date}.md`;
-      const filepath = `${outputDir}/${filename}`;
+      // Find available filename (add suffix if file exists)
+      let filename = `${date}.md`;
+      let filepath = `${outputDir}/${filename}`;
+      let suffix = 0;
+
+      while (await fileExists(filepath)) {
+        suffix++;
+        filename = `${date}-${suffix}.md`;
+        filepath = `${outputDir}/${filename}`;
+      }
+
       await Deno.writeTextFile(filepath, rendered);
-      console.log(`📝 ${outputDir}/${filename} (${dayEvents.length} notes)`);
+      if (suffix > 0) {
+        console.log(`📝 ${outputDir}/${filename} (${dayEvents.length} notes, suffix added)`);
+      } else {
+        console.log(`📝 ${outputDir}/${filename} (${dayEvents.length} notes)`);
+      }
       totalFiles++;
     }
 

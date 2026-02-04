@@ -34,6 +34,18 @@ export async function ensureDir(path: string): Promise<void> {
 }
 
 /**
+ * Check if a file exists.
+ */
+export async function fileExists(path: string): Promise<boolean> {
+  try {
+    await Deno.stat(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Date parts for template-based path/filename generation.
  */
 export interface DateParts {
