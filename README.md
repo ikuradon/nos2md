@@ -25,6 +25,14 @@ git clone https://github.com/yourname/nos2md.git
 cd nos2md
 ```
 
+Copy the sample config and edit it:
+
+サンプル設定をコピーして編集してください：
+
+```bash
+cp config.sample.json config.json
+```
+
 Edit `config.json` with your settings:
 
 `config.json` を編集してください：
