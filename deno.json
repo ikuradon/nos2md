@@ -1,0 +1,12 @@
+{
+  "tasks": {
+    "start": "deno run --allow-read --allow-write --allow-net main.ts",
+    "start:config": "deno run --allow-read --allow-write --allow-net main.ts --config"
+  },
+  "imports": {
+    "nostr-fetch": "npm:nostr-fetch@^0.16.0",
+    "nostr-tools": "npm:nostr-tools@^2.10.0",
+    "eta": "npm:eta@^3.5.0",
+    "@std/cli": "jsr:@std/cli"
+  }
+}

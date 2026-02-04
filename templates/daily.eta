@@ -1,0 +1,16 @@
+# Nostr Notes - <%= it.date %>
+
+> <%= it.events.length %> notes
+
+---
+
+<% for (const ev of it.events) { %>
+### <%= ev.time %>
+
+<%= ev.content %>
+
+> [<%= ev.nevent.slice(0, 24) %>...](<%= ev.link %>)
+
+---
+
+<% } %>

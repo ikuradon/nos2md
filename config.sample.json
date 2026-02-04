@@ -1,0 +1,15 @@
+{
+  "relays": [
+    "wss://relay.damus.io",
+    "wss://relay.nostr.band",
+    "wss://nos.lol",
+    "wss://yabu.me"
+  ],
+  "npub": "npub1your...pubkey",
+  "outputDir": "./output/{{YYYY}}/{{MM}}",
+  "timezone": "Asia/Tokyo",
+  "daysBack": 7,
+  "templateDir": "./templates",
+  "templateFile": "daily",
+  "linkPrefix": "https://njump.me/"
+}

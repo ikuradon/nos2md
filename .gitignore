@@ -1,0 +1,13 @@
+# Config (contains personal npub)
+config.json
+
+# Output
+output/
+
+# Deno
+.deno/
+deno.lock
+
+# OS
+.DS_Store
+Thumbs.db
